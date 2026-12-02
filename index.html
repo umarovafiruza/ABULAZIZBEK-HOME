@@ -1,0 +1,136 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Uyda mashq</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<noscript>Ilovani ishlatish uchun brauzerda JavaScript yoqilgan bo‘lishi kerak.</noscript>
+
+<div class="app" id="app">
+
+  <!-- 1-ekran: Bosh sahifa -->
+  <section class="screen" id="screen-home" aria-labelledby="home-title">
+    <header class="home-header">
+      <p class="eyebrow">Uyda mashq</p>
+      <h1 class="title-xl" id="home-title">7 kunlik reja</h1>
+      <p class="lead">Har kuni bir necha daqiqa. Hech qanday jihozsiz, faqat o‘zingiz va bir oz joy.</p>
+    </header>
+
+    <div class="progress-card">
+      <div class="progress-row">
+        <span class="progress-label">Umumiy progress</span>
+        <span class="progress-count" id="home-progress-text">0 / 7 kun bajarildi</span>
+      </div>
+      <div class="progress-bar" id="home-progress-bar" role="progressbar" aria-label="Bajarilgan kunlar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0">
+        <span id="home-progress-fill"></span>
+      </div>
+    </div>
+
+    <ul class="day-list" id="day-list"></ul>
+
+    <footer class="home-footer" id="home-footer" hidden>
+      <button type="button" class="btn-text" id="btn-reset">Progressni tiklash</button>
+    </footer>
+  </section>
+
+  <!-- 2-ekran: Tanlangan kun mashqlari -->
+  <section class="screen" id="screen-day" aria-labelledby="day-title" hidden>
+    <div class="topbar">
+      <button type="button" class="btn-text" id="day-back">Orqaga</button>
+      <span class="topbar-meta" id="day-total">Umumiy vaqt: 00:00</span>
+    </div>
+
+    <header class="day-head">
+      <p class="eyebrow" id="day-eyebrow">1-kun</p>
+      <h2 class="title-lg" id="day-title"></h2>
+      <p class="lead" id="day-desc"></p>
+    </header>
+
+    <ol class="exercise-list" id="exercise-list"></ol>
+
+    <div class="sticky-bar">
+      <button type="button" class="btn btn-primary btn-block" id="day-start">Mashqni boshlash</button>
+    </div>
+  </section>
+
+  <!-- 3-ekran: Faol mashq va taymer -->
+  <section class="screen" id="screen-workout" aria-label="Faol mashq" hidden>
+    <div class="topbar topbar--center">
+      <button type="button" class="btn-text" id="workout-exit">Chiqish</button>
+      <span class="counter" id="workout-counter">1 / 4</span>
+      <button type="button" class="btn-text btn-text--muted" id="workout-sound">Ovoz: yoqilgan</button>
+    </div>
+
+    <div class="workout-body">
+      <div class="stage" id="workout-stage">
+        <div class="figure" id="workout-figure"></div>
+      </div>
+
+      <p class="phase-label" id="workout-phase" aria-live="polite">Mashq</p>
+      <h2 class="exercise-name" id="workout-name"></h2>
+
+      <div class="timer" id="workout-timer" role="timer">00:30</div>
+      <p class="pause-note" id="workout-pause-note">To‘xtatildi</p>
+
+      <div class="howto">
+        <h3 class="howto-title">Qanday bajariladi?</h3>
+        <ol class="howto-steps" id="workout-steps"></ol>
+      </div>
+    </div>
+
+    <div class="sticky-bar controls">
+      <button type="button" class="btn btn-secondary" id="workout-pause">To‘xtatish</button>
+      <button type="button" class="btn btn-primary" id="workout-next">Keyingisi</button>
+    </div>
+  </section>
+
+  <!-- 4-ekran: Yakuniy natija -->
+  <section class="screen" id="screen-result" aria-labelledby="result-title" hidden>
+    <div class="result-body">
+      <p class="eyebrow" id="result-eyebrow">1-kun yakunlandi</p>
+      <h2 class="title-xl" id="result-title">Tabriklaymiz!</h2>
+      <p class="lead" id="result-message"></p>
+
+      <dl class="stats">
+        <div class="stat">
+          <dt>Bajarilgan mashqlar</dt>
+          <dd id="result-count">0 / 0</dd>
+        </div>
+        <div class="stat">
+          <dt>Sarflangan vaqt</dt>
+          <dd id="result-time">00:00</dd>
+        </div>
+        <div class="stat">
+          <dt>Umumiy progress</dt>
+          <dd id="result-progress">0 / 7 kun</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="sticky-bar">
+      <button type="button" class="btn btn-primary btn-block" id="result-home">Bosh sahifaga qaytish</button>
+    </div>
+  </section>
+
+  <!-- Tasdiqlash oynasi -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-text" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p id="modal-text"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="modal-cancel"></button>
+        <button type="button" class="btn btn-primary" id="modal-confirm"></button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="exercises.js"></script>
+<script src="app.js"></script>
+
+</body></html>
